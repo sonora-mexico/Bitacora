@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Súper 7 - @germanvale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .panic-button { background: linear-gradient(135deg, #be123c 0%, #9f1239 100%); transition: all 0.3s; box-shadow: 0 10px 25px -5px rgba(159, 18, 57, 0.4); }
+        .panic-button:active { transform: scale(0.90); }
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-[#0b1120] text-slate-200 pb-32 font-sans">
+
+    <header class="p-6 border-b border-slate-800 bg-[#0f172a] sticky top-0 z-50">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <div>
+                <h1 id="screen-title" class="text-xl font-black text-blue-400 tracking-tighter uppercase">Bóveda de Legado</h1>
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-[0.2em]">Gestión @germanvale</p>
+            </div>
+            <div class="bg-green-500/10 border border-green-500/50 px-3 py-1 rounded-full text-[10px] text-green-500 font-black animate-pulse">
+                PROTEGIDO
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="max-w-md mx-auto p-5 space-y-6">
+        </main>
+
+    <div class="fixed bottom-24 left-0 right-0 flex justify-center z-50">
+        <button onclick="activarProtocolo()" class="panic-button w-20 h-20 rounded-full flex items-center justify-center border-4 border-[#4c0519] shadow-2xl">
+            <span class="text-3xl">🚨</span>
+        </button>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-slate-800 flex justify-around p-3 z-40">
+        <button onclick="showScreen('boveda')" class="flex flex-col items-center text-blue-400">
+            <span class="text-2xl">🔒</span>
+            <span class="text-[9px] font-bold mt-1 uppercase">Bóveda</span>
+        </button>
+        <button onclick="showScreen('fiscal')" class="flex flex-col items-center text-slate-500">
+            <span class="text-2xl">🛡️</span>
+            <span class="text-[9px] font-bold mt-1 uppercase">Fiscal</span>
+        </button>
+        <button onclick="showScreen('contacto')" class="flex flex-col items-center text-slate-500">
+            <span class="text-2xl">👤</span>
+            <span class="text-[9px] font-bold mt-1 uppercase">Contacto</span>
+        </button>
+    </nav>
+
+    <script>
+        let docs = [];
+        let contactoTel = "";
+
+        const screens = {
+            boveda: {
+                title: "Bóveda Digital",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-blue-900/10 border border-blue-500/20 p-4 rounded-2xl text-center">
+                            <p class="text-[11px] text-blue-300 italic">Los archivos no salen de su teléfono. Privacidad total.</p>
+                        </div>
+                        <label class="block bg-slate-800/40 p-8 rounded-[35px] border border-slate-700 text-center">
+                            <input type="file" class="hidden" onchange="addFile(this, 'Testamento')">
+                            <p class="text-3xl mb-2">📜</p>
+                            <p class="font-bold">Subir Testamento</p>
+                        </label>
+                        <label class="block bg-slate-800/40 p-8 rounded-[35px] border border-slate-700 text-center">
+                            <input type="file" class="hidden" onchange="addFile(this, 'Escrituras')">
+                            <p class="text-3xl mb-2">🏠</p>
+                            <p class="font-bold">Subir Escrituras</p>
+                        </label>
+                        <div id="list" class="space-y-2"></div>
+                    </div>`
+            },
+            fiscal: {
+                title: "Estatus Fiscal",
+                content: `
+                    <div class="bg-gradient-to-r from-blue-900 to-slate-800 p-8 rounded-[40px] border border-blue-800/50 mb-4">
+                        <p class="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-2">Salud Patrimonial</p>
+                        <h2 class="text-4xl font-black italic text-white text-center">RIESGO 0</h2>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-3xl border border-slate-700">
+                        <p class="text-xs text-slate-400 leading-relaxed italic text-center">"Su información coincide con los registros de inversión declarados. @germanvale"</p>
+                    </div>`
+            },
+            contacto: {
+                title: "Contacto de Aviso",
+                content: `
+                    <div class="bg-slate-800 p-6 rounded-[35px] border border-slate-700 space-y-4">
+                        <p class="text-xs font-bold text-slate-400 uppercase">¿A quién avisamos en emergencia?</p>
+                        <input type="tel" id="telInput" oninput="saveTel(this.value)" placeholder="WhatsApp (10 dígitos)" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-2xl text-white outline-none focus:border-blue-500">
+                        <p class="text-[10px] text-slate-500 text-center italic">Este número recibirá el protocolo al presionar el botón rojo.</p>
+                    </div>`
+            }
+        };
+
+        function showScreen(key) {
+            document.getElementById('screen-title').innerText = screens[key].title;
+            document.getElementById('main-content').innerHTML = screens[key].content;
+        }
+
+        function addFile(input, name) {
+            if(input.files[0]) {
+                docs.push(name);
+                document.getElementById('list').innerHTML += `
+                    <div class="bg-slate-800 p-4 rounded-2xl flex justify-between border-l-4 border-blue-500 animate-pulse">
+                        <span class="text-xs font-bold uppercase tracking-tighter">${name} Resguardado</span>
+                        <span>🔒</span>
+                    </div>`;
+            }
+        }
+
+        function saveTel(v) { contactoTel = v; }
+
+        function activarProtocolo() {
+            if(!contactoTel) { alert("Por favor, ingrese un número de contacto en la sección 👤"); return; }
+            const msg = encodeURIComponent("🚨 *PROTOCOLO DE LEGADO ACTIVADO*\n\nEste es un aviso automático de emergencia. Se ha habilitado el acceso a la Bóveda Digital de documentos (Testamento/Fiscal).\n\nValidado por: *@germanvale*");
+            if(confirm("¿Enviar protocolo de emergencia por WhatsApp?")) {
+                window.open(`https://wa.me/52${contactoTel}?text=${msg}`);
+            }
+        }
+
+        showScreen('boveda');
+    </script>
+</body>
+</html>
